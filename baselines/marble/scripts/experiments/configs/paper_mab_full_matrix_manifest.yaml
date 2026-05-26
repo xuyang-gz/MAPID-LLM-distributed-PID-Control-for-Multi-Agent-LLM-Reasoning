@@ -1,0 +1,844 @@
+runs:
+- name: qwen3_8b_coding_baseline_seed42
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: without MAPID
+  scenario: Coding
+  seed: 42
+  base_config: coding_baseline.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_8b_coding_mapid_seed42
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: MARBLE + MAPID-LLM
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_8b_coding_baseline_seed123
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: without MAPID
+  scenario: Coding
+  seed: 123
+  base_config: coding_baseline.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_8b_coding_mapid_seed123
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: MARBLE + MAPID-LLM
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_8b_coding_baseline_seed456
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: without MAPID
+  scenario: Coding
+  seed: 456
+  base_config: coding_baseline.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_8b_coding_mapid_seed456
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: MARBLE + MAPID-LLM
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_8b_research_baseline_seed42
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: without MAPID
+  scenario: Research
+  seed: 42
+  base_config: research_baseline.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_8b_research_mapid_seed42
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: MARBLE + MAPID-LLM
+  scenario: Research
+  seed: 42
+  base_config: research_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_8b_research_baseline_seed123
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: without MAPID
+  scenario: Research
+  seed: 123
+  base_config: research_baseline.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_8b_research_mapid_seed123
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: MARBLE + MAPID-LLM
+  scenario: Research
+  seed: 123
+  base_config: research_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_8b_research_baseline_seed456
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: without MAPID
+  scenario: Research
+  seed: 456
+  base_config: research_baseline.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_8b_research_mapid_seed456
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: MARBLE + MAPID-LLM
+  scenario: Research
+  seed: 456
+  base_config: research_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_8b_database_baseline_seed42
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: without MAPID
+  scenario: Database
+  seed: 42
+  base_config: database_baseline.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: &id001
+      anomalies:
+      - anomaly: INSERT_LARGE_DATA
+        threads: 60
+        duration: 30
+        ncolumn: 20
+        nrow: 10000
+        colsize: 100
+      - anomaly: LOCK_CONTENTION
+        threads: 60
+        duration: 30
+        ncolumn: 20
+        nrow: 10000
+        colsize: 100
+    task: &id002
+      root_causes:
+      - INSERT_LARGE_DATA
+      - LOCK_CONTENTION
+      number_of_labels_pred: 2
+- name: qwen3_8b_database_mapid_seed42
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: MARBLE + MAPID-LLM
+  scenario: Database
+  seed: 42
+  base_config: database_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id001
+    task: *id002
+- name: qwen3_8b_database_baseline_seed123
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: without MAPID
+  scenario: Database
+  seed: 123
+  base_config: database_baseline.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: &id003
+      anomalies:
+      - anomaly: FETCH_LARGE_DATA
+        threads: 60
+        duration: 30
+        ncolumn: 20
+        nrow: 10000
+        colsize: 100
+      - anomaly: REDUNDANT_INDEX
+        threads: 60
+        duration: 30
+        ncolumn: 20
+        nrow: 10000
+        colsize: 100
+    task: &id004
+      root_causes:
+      - FETCH_LARGE_DATA
+      - REDUNDANT_INDEX
+      number_of_labels_pred: 2
+- name: qwen3_8b_database_mapid_seed123
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: MARBLE + MAPID-LLM
+  scenario: Database
+  seed: 123
+  base_config: database_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id003
+    task: *id004
+- name: qwen3_8b_database_baseline_seed456
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: without MAPID
+  scenario: Database
+  seed: 456
+  base_config: database_baseline.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: &id005
+      anomalies:
+      - anomaly: VACUUM
+        threads: 60
+        duration: 30
+        ncolumn: 20
+        nrow: 10000
+        colsize: 100
+      - anomaly: FETCH_LARGE_DATA
+        threads: 60
+        duration: 30
+        ncolumn: 20
+        nrow: 10000
+        colsize: 100
+    task: &id006
+      root_causes:
+      - VACUUM
+      - FETCH_LARGE_DATA
+      number_of_labels_pred: 2
+- name: qwen3_8b_database_mapid_seed456
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: MARBLE + MAPID-LLM
+  scenario: Database
+  seed: 456
+  base_config: database_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id005
+    task: *id006
+- name: qwen3_235b_a22b_coding_baseline_seed42
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: without MAPID
+  scenario: Coding
+  seed: 42
+  base_config: coding_baseline.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_235b_a22b_coding_mapid_seed42
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: MARBLE + MAPID-LLM
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_235b_a22b_coding_baseline_seed123
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: without MAPID
+  scenario: Coding
+  seed: 123
+  base_config: coding_baseline.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_235b_a22b_coding_mapid_seed123
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: MARBLE + MAPID-LLM
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_235b_a22b_coding_baseline_seed456
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: without MAPID
+  scenario: Coding
+  seed: 456
+  base_config: coding_baseline.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_235b_a22b_coding_mapid_seed456
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: MARBLE + MAPID-LLM
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_235b_a22b_research_baseline_seed42
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: without MAPID
+  scenario: Research
+  seed: 42
+  base_config: research_baseline.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_235b_a22b_research_mapid_seed42
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: MARBLE + MAPID-LLM
+  scenario: Research
+  seed: 42
+  base_config: research_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_235b_a22b_research_baseline_seed123
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: without MAPID
+  scenario: Research
+  seed: 123
+  base_config: research_baseline.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_235b_a22b_research_mapid_seed123
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: MARBLE + MAPID-LLM
+  scenario: Research
+  seed: 123
+  base_config: research_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_235b_a22b_research_baseline_seed456
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: without MAPID
+  scenario: Research
+  seed: 456
+  base_config: research_baseline.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_235b_a22b_research_mapid_seed456
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: MARBLE + MAPID-LLM
+  scenario: Research
+  seed: 456
+  base_config: research_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: qwen3_235b_a22b_database_baseline_seed42
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: without MAPID
+  scenario: Database
+  seed: 42
+  base_config: database_baseline.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id001
+    task: *id002
+- name: qwen3_235b_a22b_database_mapid_seed42
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: MARBLE + MAPID-LLM
+  scenario: Database
+  seed: 42
+  base_config: database_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id001
+    task: *id002
+- name: qwen3_235b_a22b_database_baseline_seed123
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: without MAPID
+  scenario: Database
+  seed: 123
+  base_config: database_baseline.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id003
+    task: *id004
+- name: qwen3_235b_a22b_database_mapid_seed123
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: MARBLE + MAPID-LLM
+  scenario: Database
+  seed: 123
+  base_config: database_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id003
+    task: *id004
+- name: qwen3_235b_a22b_database_baseline_seed456
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: without MAPID
+  scenario: Database
+  seed: 456
+  base_config: database_baseline.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id005
+    task: *id006
+- name: qwen3_235b_a22b_database_mapid_seed456
+  backbone: Qwen3-235B-A22B
+  model: Qwen3-235B-A22B
+  model_id: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+  method: MARBLE + MAPID-LLM
+  scenario: Database
+  seed: 456
+  base_config: database_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_235B_A22B_MODEL:-qwen3-235b-a22b}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id005
+    task: *id006
+- name: deepseek_v3_coding_baseline_seed42
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: without MAPID
+  scenario: Coding
+  seed: 42
+  base_config: coding_baseline.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: deepseek_v3_coding_mapid_seed42
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: MARBLE + MAPID-LLM
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: deepseek_v3_coding_baseline_seed123
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: without MAPID
+  scenario: Coding
+  seed: 123
+  base_config: coding_baseline.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: deepseek_v3_coding_mapid_seed123
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: MARBLE + MAPID-LLM
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: deepseek_v3_coding_baseline_seed456
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: without MAPID
+  scenario: Coding
+  seed: 456
+  base_config: coding_baseline.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: deepseek_v3_coding_mapid_seed456
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: MARBLE + MAPID-LLM
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: deepseek_v3_research_baseline_seed42
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: without MAPID
+  scenario: Research
+  seed: 42
+  base_config: research_baseline.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: deepseek_v3_research_mapid_seed42
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: MARBLE + MAPID-LLM
+  scenario: Research
+  seed: 42
+  base_config: research_decentralized_pid.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: deepseek_v3_research_baseline_seed123
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: without MAPID
+  scenario: Research
+  seed: 123
+  base_config: research_baseline.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: deepseek_v3_research_mapid_seed123
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: MARBLE + MAPID-LLM
+  scenario: Research
+  seed: 123
+  base_config: research_decentralized_pid.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: deepseek_v3_research_baseline_seed456
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: without MAPID
+  scenario: Research
+  seed: 456
+  base_config: research_baseline.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: deepseek_v3_research_mapid_seed456
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: MARBLE + MAPID-LLM
+  scenario: Research
+  seed: 456
+  base_config: research_decentralized_pid.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+- name: deepseek_v3_database_baseline_seed42
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: without MAPID
+  scenario: Database
+  seed: 42
+  base_config: database_baseline.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id001
+    task: *id002
+- name: deepseek_v3_database_mapid_seed42
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: MARBLE + MAPID-LLM
+  scenario: Database
+  seed: 42
+  base_config: database_decentralized_pid.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id001
+    task: *id002
+- name: deepseek_v3_database_baseline_seed123
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: without MAPID
+  scenario: Database
+  seed: 123
+  base_config: database_baseline.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id003
+    task: *id004
+- name: deepseek_v3_database_mapid_seed123
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: MARBLE + MAPID-LLM
+  scenario: Database
+  seed: 123
+  base_config: database_decentralized_pid.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id003
+    task: *id004
+- name: deepseek_v3_database_baseline_seed456
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: without MAPID
+  scenario: Database
+  seed: 456
+  base_config: database_baseline.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id005
+    task: *id006
+- name: deepseek_v3_database_mapid_seed456
+  backbone: DeepSeek-V3
+  model: DeepSeek-V3
+  model_id: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+  method: MARBLE + MAPID-LLM
+  scenario: Database
+  seed: 456
+  base_config: database_decentralized_pid.yaml
+  overrides:
+    llm: ${DEEPSEEK_V3_MODEL:-deepseek-chat}
+    metrics:
+      evaluate_llm: ${EVALUATOR_MODEL:-deepseek-chat}
+      research_task_eval_max_task_chars: 4000
+      research_task_eval_max_result_chars: 6000
+    environment: *id005
+    task: *id006

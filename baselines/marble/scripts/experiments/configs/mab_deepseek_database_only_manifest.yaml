@@ -1,0 +1,120 @@
+runs:
+  - name: deepseek_database_baseline_insert_lock_seed42
+    model: DeepSeek-R1
+    method: without MAPID
+    scenario: Database
+    seed: 42
+    base_config: database_baseline.yaml
+    overrides:
+      <<: &deepseek_database_base
+        llm: deepseek-reasoner
+        metrics:
+          evaluate_llm: deepseek-chat
+      <<: &database_insert_lock
+        environment:
+          anomalies:
+            - anomaly: INSERT_LARGE_DATA
+              threads: 60
+              duration: 30
+              ncolumn: 20
+              nrow: 10000
+              colsize: 100
+            - anomaly: LOCK_CONTENTION
+              threads: 60
+              duration: 30
+              ncolumn: 20
+              nrow: 10000
+              colsize: 100
+        task:
+          root_causes:
+            - INSERT_LARGE_DATA
+            - LOCK_CONTENTION
+          number_of_labels_pred: 2
+
+  - name: deepseek_database_mapid_insert_lock_seed42
+    model: DeepSeek-R1
+    method: MAPID-LLM
+    scenario: Database
+    seed: 42
+    base_config: database_decentralized_pid.yaml
+    overrides:
+      <<: *deepseek_database_base
+      <<: *database_insert_lock
+
+  - name: deepseek_database_baseline_fetch_index_seed123
+    model: DeepSeek-R1
+    method: without MAPID
+    scenario: Database
+    seed: 123
+    base_config: database_baseline.yaml
+    overrides:
+      <<: *deepseek_database_base
+      <<: &database_fetch_index
+        environment:
+          anomalies:
+            - anomaly: FETCH_LARGE_DATA
+              threads: 60
+              duration: 30
+              ncolumn: 20
+              nrow: 10000
+              colsize: 100
+            - anomaly: REDUNDANT_INDEX
+              threads: 60
+              duration: 30
+              ncolumn: 20
+              nrow: 10000
+              colsize: 100
+        task:
+          root_causes:
+            - FETCH_LARGE_DATA
+            - REDUNDANT_INDEX
+          number_of_labels_pred: 2
+
+  - name: deepseek_database_mapid_fetch_index_seed123
+    model: DeepSeek-R1
+    method: MAPID-LLM
+    scenario: Database
+    seed: 123
+    base_config: database_decentralized_pid.yaml
+    overrides:
+      <<: *deepseek_database_base
+      <<: *database_fetch_index
+
+  - name: deepseek_database_baseline_vacuum_fetch_seed456
+    model: DeepSeek-R1
+    method: without MAPID
+    scenario: Database
+    seed: 456
+    base_config: database_baseline.yaml
+    overrides:
+      <<: *deepseek_database_base
+      <<: &database_vacuum_fetch
+        environment:
+          anomalies:
+            - anomaly: VACUUM
+              threads: 60
+              duration: 30
+              ncolumn: 20
+              nrow: 10000
+              colsize: 100
+            - anomaly: FETCH_LARGE_DATA
+              threads: 60
+              duration: 30
+              ncolumn: 20
+              nrow: 10000
+              colsize: 100
+        task:
+          root_causes:
+            - VACUUM
+            - FETCH_LARGE_DATA
+          number_of_labels_pred: 2
+
+  - name: deepseek_database_mapid_vacuum_fetch_seed456
+    model: DeepSeek-R1
+    method: MAPID-LLM
+    scenario: Database
+    seed: 456
+    base_config: database_decentralized_pid.yaml
+    overrides:
+      <<: *deepseek_database_base
+      <<: *database_vacuum_fetch

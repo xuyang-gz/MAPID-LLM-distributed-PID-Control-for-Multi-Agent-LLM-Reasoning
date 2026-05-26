@@ -1,0 +1,122 @@
+paper_protocol:
+  seeds:
+  - 42
+  - 123
+  - 456
+  backbones:
+    qwen3_8b:
+      display: Qwen3-8B
+      model_name: qwen3-8b
+      env: QWEN3_8B_MODEL
+    qwen3_235b_a22b:
+      display: Qwen3-235B-A22B
+      model_name: qwen3-235b-a22b
+      env: QWEN3_235B_A22B_MODEL
+    deepseek_v3:
+      display: DeepSeek-V3
+      model_name: deepseek-chat
+      env: DEEPSEEK_V3_MODEL
+  matched_controls:
+  - seed
+  - task_order
+  - backbone
+  - agent_roles
+  - communication_topology
+  metrics:
+    multiagentbench:
+    - Task Score
+    - Coordination Score
+    math:
+    - Accuracy
+    bigcodebench:
+    - Pass@1
+datasets:
+  multiagentbench:
+    canonical_root: benchmarks/multiagentbench
+    scenarios:
+      coding: benchmarks/multiagentbench/tasks/coding/coding_main.jsonl
+      research: benchmarks/multiagentbench/tasks/research/research_main.jsonl
+      database: benchmarks/multiagentbench/tasks/database/database_main.jsonl
+    examples_per_scenario:
+      coding: 100
+      research: 100
+      database: 100
+  math:
+    canonical_root: benchmarks/math/data
+    jsonl: benchmarks/math/data/math_dataset.jsonl
+    problems: benchmarks/math/data/problems.txt
+    solutions: benchmarks/math/data/solutions.txt
+    examples_in_uploaded_package: 105
+  bigcodebench:
+    canonical_root: benchmarks/bigcodebench/data
+    full_save_to_disk: benchmarks/bigcodebench/data/v0.1.4
+    full_split: v0.1.4
+    full_examples_from_dataset_info: 1140
+    subset_jsonl: benchmarks/bigcodebench/data/subsets/full_easy80_v0.1.4.jsonl
+    self_refine_jsonl_subset: benchmarks/bigcodebench/data/tasks/bigcodebench_80/bigcodebench_80.jsonl
+paper_experiment_groups:
+  mab_marble:
+    benchmark: multiagentbench
+    protocol: MARBLE
+    variants:
+    - marble_baseline
+    - marble_mapid
+    expanded_runs: 54
+    manifest: baselines/marble/scripts/experiments/configs/paper_mab_full_matrix_manifest.yaml
+  math_full_mapid:
+    benchmark: math
+    protocol: Full-MAPID
+    variants:
+    - w/o_mapid_multi_agent
+    - full_mapid
+    expanded_runs: 18
+  bigcodebench_full_mapid:
+    benchmark: bigcodebench
+    protocol: Full-MAPID
+    variants:
+    - w/o_mapid_multi_agent
+    - full_mapid
+    expanded_runs: 18
+  math_mad:
+    benchmark: math
+    protocol: MAD
+    variants:
+    - mad_baseline
+    - mad_mapid
+    expanded_runs: 18
+  bigcodebench_mad:
+    benchmark: bigcodebench
+    protocol: MAD
+    variants:
+    - mad_baseline
+    - mad_mapid
+    expanded_runs: 18
+  math_self_refine:
+    benchmark: math
+    protocol: Self-Refine
+    variants:
+    - self_refine_baseline
+    - self_refine_mapid
+    expanded_runs: 18
+    status: runner_added_from Self-Refine algorithm because uploaded package lacked
+      a ready MATH runner
+  bigcodebench_self_refine:
+    benchmark: bigcodebench
+    protocol: Self-Refine
+    variants:
+    - self_refine_baseline
+    - self_refine_mapid
+    expanded_runs: 18
+  control_analysis_qwen3_8b_coding:
+    benchmark: multiagentbench
+    protocol: MARBLE-Control
+    variants:
+    - PID ablation six variants
+    - GOOD/neutral/BAD
+    - alpha sweep 0.2/0.4/0.6/0.8
+    expanded_runs: 39
+    manifest: baselines/marble/scripts/experiments/configs/paper_control_analysis_manifest.yaml
+registry:
+  jsonl: configs/generated/paper_run_registry.jsonl
+  csv: configs/generated/paper_run_registry.csv
+  summary: configs/generated/paper_registry_summary.json

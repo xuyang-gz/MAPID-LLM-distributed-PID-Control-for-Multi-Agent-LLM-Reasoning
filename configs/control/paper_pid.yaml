@@ -1,0 +1,63 @@
+# MAPID-LLM prompt-level PID settings aligned with the paper appendix.
+# The main runtime loop uses a representative four-dimensional subset per benchmark/scenario.
+dims: 4
+alpha: 0.6
+alignment_gain_gamma: 0.2
+control_steps_per_inference_round: 1
+representative_gains: &paper_gains
+  kp: [0.8, 0.5, 0.3, 0.2]
+  ki: [0.3, 0.2, 0.1, 0.1]
+  kd: [0.1, 0.08, 0.05, 0.05]
+gains: *paper_gains
+runtime_subsets:
+  mab_research:
+    - search_breadth
+    - search_depth
+    - authority_bias
+    - information_integration
+  mab_coding:
+    - lines_of_code
+    - cyclomatic_complexity
+    - reasoning_depth
+    - consistency
+  bigcodebench:
+    - lines_of_code
+    - cyclomatic_complexity
+    - reasoning_depth
+    - consistency
+  mab_database:
+    - sql_query_complexity
+    - evidence_collection_completeness
+    - diagnostic_depth
+    - collaboration_efficiency
+  math:
+    - reasoning_steps
+    - domain_knowledge_activation_range
+    - mathematical_symbol_accuracy
+    - consensus_formation_threshold
+# Generic actuator aliases preserve compatibility with upstream MARBLE/MAD/Self-Refine code paths.
+actuator_aliases:
+  lines_of_code: tool_budget
+  loc: tool_budget
+  cyclomatic_complexity: critique_strength
+  reasoning_depth: reasoning_depth
+  consistency: response_strictness
+  search_breadth: tool_budget
+  search_depth: reasoning_depth
+  authority_bias: response_strictness
+  information_integration: critique_strength
+  sql_query_complexity: reasoning_depth
+  evidence_collection_completeness: tool_budget
+  diagnostic_depth: critique_strength
+  collaboration_efficiency: response_strictness
+  reasoning_steps: reasoning_depth
+  domain_knowledge_activation_range: tool_budget
+  mathematical_symbol_accuracy: response_strictness
+  consensus_formation_threshold: critique_strength
+bounds:
+  c_min: [0.1, 0.1, 0.1, 0.1]
+  c_max: [1.0, 1.0, 1.0, 1.0]
+  u_min: [-0.1, -0.1, -0.1, -0.1]
+  u_max: [0.1, 0.1, 0.1, 0.1]
+  i_min: [-4.0, -4.0, -4.0, -4.0]
+  i_max: [4.0, 4.0, 4.0, 4.0]

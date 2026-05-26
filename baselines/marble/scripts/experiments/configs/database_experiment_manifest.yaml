@@ -1,0 +1,7 @@
+runs:
+  - name: baseline
+    base_config: database_baseline.yaml
+  - name: pid
+    base_config: database_pid.yaml
+  - name: decentralized_pid
+    base_config: database_decentralized_pid.yaml

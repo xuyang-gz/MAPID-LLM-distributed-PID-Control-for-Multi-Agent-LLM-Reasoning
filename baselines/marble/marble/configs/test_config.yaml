@@ -1,0 +1,46 @@
+coordinate_mode: chain
+llm: "deepseek-chat"
+relationships:
+  - [agent1, agent2, "reports_to"]
+  - [agent1, agent3, "manages"]
+  - [agent2, agent4, "supports"]
+  - [agent3, agent4, "collaborates_with"]
+
+environment:
+  type: Research
+  name: "Research Environment"
+  max_iterations: 2
+
+task:
+  content: "You are a team of four agents. agent1 is the team leader. Your goal is to collaborate to find the latest trends in AI. agent1 should delegate subtasks to other agents (e.g., agent2 search via Google, agent3 search via Wikipedia, agent4 search via Twitter) and collect their findings. After gathering all information, agent1 must synthesize and present a final summary."
+
+agents:
+  - type: BaseAgent
+    agent_id: agent1
+    profile: "You are a helpful and supportive team leader. You will use bing to search results for the task."
+    model: "deepseek-chat"          # 改用 model
+
+  - type: BaseAgent
+    agent_id: agent2
+    profile: "You are a curious and ambitious team member. You will use google to search results for the task."
+    model: "deepseek-chat"
+
+  - type: BaseAgent
+    agent_id: agent3
+    profile: "You are a diligent and hardworking team member. You will use wikipedia to search results for the task."
+    model: "deepseek-chat"
+
+  - type: BaseAgent
+    agent_id: agent4
+    profile: "You are a creative and innovative team member. You will use twitter to search results for the task."
+    model: "deepseek-chat"
+
+memory:
+  type: SharedMemory
+
+metrics:
+  evaluate_llm:
+    model: "deepseek-chat"
+
+engine_planner:
+  initial_progress: "Starting the simulation."

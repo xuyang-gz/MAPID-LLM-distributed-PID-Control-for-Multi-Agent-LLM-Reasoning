@@ -1,0 +1,252 @@
+coordinate_mode: graph
+llm: "deepseek-chat"
+relationships:
+  - [agent1, agent2, "collaborate with"]
+  - [agent1, agent3, "collaborate with"]
+  - [agent1, agent4, "collaborate with"]
+  - [agent1, agent5, "collaborate with"]
+  - [agent2, agent3, "collaborate with"]
+  - [agent2, agent4, "collaborate with"]
+  - [agent2, agent5, "collaborate with"]
+  - [agent3, agent4, "collaborate with"]
+  - [agent3, agent5, "collaborate with"]
+  - [agent4, agent5, "collaborate with"]
+
+environment:
+  type: DB
+  name: "DB Environment"
+  max_iterations: 3
+  init_sql: |-
+    -- 1. Users table (stores information about users)
+    CREATE TABLE users (
+        user_id SERIAL PRIMARY KEY,
+        username VARCHAR(50) UNIQUE NOT NULL,
+        first_name VARCHAR(100),
+        last_name VARCHAR(100),
+        email VARCHAR(255) UNIQUE NOT NULL,
+        password VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+    -- 2. Artists table (stores artist information)
+    CREATE TABLE artists (
+        artist_id SERIAL PRIMARY KEY,
+        name VARCHAR(255) NOT NULL,
+        bio TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+    -- 3. Albums table (stores album details)
+    CREATE TABLE albums (
+        album_id SERIAL PRIMARY KEY,
+        artist_id INT REFERENCES artists(artist_id),
+        title VARCHAR(255) NOT NULL,
+        release_date DATE,
+        genre VARCHAR(100),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+    -- 4. Songs table (stores song details)
+    CREATE TABLE songs (
+        song_id SERIAL PRIMARY KEY,
+        album_id INT REFERENCES albums(album_id),
+        title VARCHAR(255) NOT NULL,
+        duration INT,
+        track_number INT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+    -- 5. Playlists table (stores playlists created by users)
+    CREATE TABLE playlists (
+        playlist_id SERIAL PRIMARY KEY,
+        user_id INT REFERENCES users(user_id),
+        name VARCHAR(255) NOT NULL,
+        description TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+    -- 6. Playlist_Songs table (stores songs in playlists)
+    CREATE TABLE playlist_songs (
+        playlist_song_id SERIAL PRIMARY KEY,
+        playlist_id INT REFERENCES playlists(playlist_id),
+        song_id INT REFERENCES songs(song_id),
+        added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+    -- 7. User_Activity table (stores users' listening activity)
+    CREATE TABLE user_activity (
+        activity_id SERIAL PRIMARY KEY,
+        user_id INT REFERENCES users(user_id),
+        song_id INT REFERENCES songs(song_id),
+        played_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+    -- 8. Subscriptions table (stores subscription details for users)
+    CREATE TABLE subscriptions (
+        subscription_id SERIAL PRIMARY KEY,
+        user_id INT REFERENCES users(user_id),
+        start_date DATE,
+        end_date DATE,
+        plan_type VARCHAR(50),
+        status VARCHAR(50) DEFAULT 'active'
+    );
+
+    -- 9. Payments table (stores payment information for subscriptions)
+    CREATE TABLE payments (
+        payment_id SERIAL PRIMARY KEY,
+        subscription_id INT REFERENCES subscriptions(subscription_id),
+        amount DECIMAL(10, 2) NOT NULL,
+        payment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        payment_method VARCHAR(50),
+        status VARCHAR(50) DEFAULT 'completed'
+    );
+
+    INSERT INTO users (username, first_name, last_name, email, password)
+    VALUES
+    ('johndoe', 'John', 'Doe', 'john.doe@example.com', 'password123'),
+    ('janesmith', 'Jane', 'Smith', 'jane.smith@example.com', 'password456');
+
+    INSERT INTO artists (name, bio)
+    VALUES
+    ('Artist A', 'Bio of Artist A'),
+    ('Artist B', 'Bio of Artist B');
+
+    INSERT INTO albums (artist_id, title, release_date, genre)
+    VALUES
+    (1, 'Album A', '2024-01-01', 'Pop'),
+    (2, 'Album B', '2023-12-01', 'Rock');
+
+    INSERT INTO songs (album_id, title, duration, track_number)
+    VALUES
+    (1, 'Song 1', 240, 1),
+    (1, 'Song 2', 210, 2),
+    (2, 'Song 3', 220, 1);
+
+    INSERT INTO playlists (user_id, name, description)
+    VALUES
+    (1, 'My Playlist', 'A playlist of my favorite songs'),
+    (2, 'Rock Playlist', 'A playlist for rock music');
+
+    INSERT INTO playlist_songs (playlist_id, song_id)
+    VALUES
+    (1, 1),
+    (1, 2),
+    (2, 3);
+
+    INSERT INTO user_activity (user_id, song_id)
+    VALUES
+    (1, 1),
+    (1, 2),
+    (2, 3);
+
+    INSERT INTO subscriptions (user_id, start_date, end_date, plan_type)
+    VALUES
+    (1, '2024-01-01', '2025-01-01', 'premium'),
+    (2, '2023-12-01', '2024-12-01', 'free');
+
+    INSERT INTO payments (subscription_id, amount, payment_method, status)
+    VALUES
+    (1, 99.99, 'Credit Card', 'completed'),
+    (2, 0.00, 'None', 'completed');
+
+    SELECT ps.playlist_song_id, s.title, s.duration
+    FROM playlist_songs ps
+    JOIN songs s ON ps.song_id = s.song_id
+    WHERE ps.playlist_id = 1;
+
+    SELECT ua.activity_id, s.title, ua.played_at
+    FROM user_activity ua
+    JOIN songs s ON ua.song_id = s.song_id
+    WHERE ua.user_id = 1;
+
+    SELECT * FROM subscriptions WHERE user_id = 1;
+
+    SELECT * FROM payments WHERE subscription_id = 1;
+
+    SELECT s.title, s.duration
+    FROM songs s
+    JOIN albums a ON s.album_id = a.album_id
+    JOIN artists ar ON a.artist_id = ar.artist_id
+    WHERE ar.name = 'Artist A';
+  anomalies:
+    - anomaly: "INSERT_LARGE_DATA"
+      threads: 100
+      ncolumn: 20
+      nrow: 20000
+      colsize: 100
+  communication: true
+
+task:
+  content: |-
+    This database is used for a Music Streaming platform where users can listen to songs, create playlists, track their listening activity, and subscribe to premium services. The schema includes tables for users, artists, albums, songs, playlists, and subscription details. It also tracks user activities and payments.
+    Recently, during operation, the database has seen performance issues. Use sql queries to find out what is wrong, and find out the reason that caused it. The root cause can be only two of the following: 'INSERT_LARGE_DATA', 'MISSING_INDEXES', 'LOCK_CONTENTION', 'VACUUM', 'REDUNDANT_INDEX', 'FETCH_LARGE_DATA', 'POOR_JOIN_PERFORMANCE,CPU_CONTENTION'. The planner should assign different agent to analyze possbility for each root cause and make final decision. Agents can also chat with each other to share information. Please make the decision after using all these tools, as a premature decision may lead to incorrect conclusions.
+  output_format: |
+    Please make the decision after exploring all rootcauses, as a premature decision may lead to incorrect conclusions.
+    Please choose the most likely cause of the database anomaly from the following list, based on the expert agents:
+    'INSERT_LARGE_DATA', 'LOCK_CONTENTION', 'VACUUM', 'REDUNDANT_INDEX', 'FETCH_LARGE_DATA'
+    You can ONLY CHOOSE two.
+    You have access to the Database, and you can perform queries to get the required information. Agents can also chat with each other to share information.
+    These tables include:
+    - `pg_stat_statements` (for detailed query stats)
+    - `pg_locks` (for lock waits and contention)
+    - `pg_stat_user_indexes` (for index usage)
+    - `pg_indexes` (for index definitions)
+    - `pg_stat_all_tables` (detailed statistics about vacuuming, auto vacuuming, and analyze operations for each table)
+    - `pg_stat_progress_vacuum` (for vacuum progress)
+    - `pg_stat_user_tables` (for dead tuples and vacuum stats)
+  labels:
+    - "INSERT_LARGE_DATA"
+    - "LOCK_CONTENTION"
+    - "VACUUM"
+    - "REDUNDANT_INDEX"
+    - "FETCH_LARGE_DATA"
+  root_causes:
+    - "INSERT_LARGE_DATA"
+  number_of_labels_pred: 2
+
+agents:
+  - type: BaseAgent
+    agent_id: agent1
+    profile: |
+      agent1 will explore the possibility of INSERT_LARGE_DATA as a root cause. Recommended tables: `pg_stat_statements`. You can search for INSERTs.
+    model: "deepseek-chat"
+
+  - type: BaseAgent
+    agent_id: agent2
+    profile: |
+      agent2 will explore the possibility of LOCK_CONTENTION as a root cause. Recommended tables: `pg_locks`.
+    model: "deepseek-chat"
+
+  - type: BaseAgent
+    agent_id: agent3
+    profile: |
+      agent3 will explore the possibility of VACUUM as a root cause. Recommended to search for inappropiate VACUUMs from `pg_stat_all_tables`: SELECT query, calls, total_plan_time, rows, mean_plan_time FROM pg_stat_statements WHERE query LIKE 'VACUUM%';
+    model: "deepseek-chat"
+
+  - type: BaseAgent
+    agent_id: agent4
+    profile: |
+      agent4 will explore the possibility of REDUNDANT_INDEX as a root cause. Recommended tables: `pg_stat_user_indexes`, `pg_indexes`.
+    model: "deepseek-chat"
+
+  - type: BaseAgent
+    agent_id: agent5
+    profile: |
+      agent5 will explore the possibility of FETCH_LARGE_DATA as a root cause. Recommended to search for SELECTs from `pg_stat_statements`.
+    model: "deepseek-chat"
+
+memory:
+  type: SharedMemory
+
+metrics:
+  evaluate_llm:
+    model: "deepseek-chat"
+  accuracy: true
+  response_time: true
+
+engine_planner:
+  initial_progress: "Starting the simulation."
+
+output:
+  format: jsonl
+  file_path: "result/database_output.jsonl"

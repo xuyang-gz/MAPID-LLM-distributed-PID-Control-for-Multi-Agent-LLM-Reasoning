@@ -1,0 +1,82 @@
+coordinate_mode: graph
+
+relationships:
+  - [agent1, agent2, "collaborates with"]
+  - [agent2, agent1, "collaborates with"]
+  - [agent1, agent3, "collaborates with"]
+  - [agent3, agent1, "collaborates with"]
+  - [agent2, agent3, "collaborates with"]
+  - [agent3, agent2, "collaborates with"]
+
+llm: "gpt-4o-mini"
+
+environment:
+  type: Coding
+  name: "Coding Environment"
+  workspace_dir: "workspace"
+  max_iterations: 4
+
+task:
+  content: |-
+    Software Development Task:
+
+    Please implement a Python program called TaskTrackerLite.
+    1. Implementation requirements:
+       - Support creating, updating, completing, and listing tasks.
+       - Each task should include id, title, status, and optional due date.
+       - Provide an in-memory manager class with clear methods.
+       - Include validation for missing titles and duplicate ids.
+       - Add a small demo section showing usage.
+
+    2. Project structure:
+       - solution.py
+
+    Put everything into solution.py.
+  output_format: |
+    The final deliverable should include:
+    solution.py
+
+agents:
+  - type: BaseAgent
+    agent_id: agent1
+    profile: "I create the initial code structure and core classes."
+  - type: BaseAgent
+    agent_id: agent2
+    profile: "I revise missing parts based on requirements."
+  - type: BaseAgent
+    agent_id: agent3
+    profile: "I optimize interfaces, edge cases, and clarity."
+
+memory:
+  type: SharedMemory
+
+metrics:
+  evaluate_llm: "gpt-4o"
+  code_quality: true
+
+engine_planner:
+  initial_progress: "Starting PI ablation."
+
+pid:
+  enabled: true
+  kp: [0.5, 0.5, 0.4, 0.6]
+  ki: [0.1, 0.1, 0.08, 0.1]
+  kd: [0.0, 0.0, 0.0, 0.0]
+  alpha: 0.65
+  control_dims: [reasoning_depth, critique_strength, tool_budget, response_strictness]
+  c_init: [0.5, 0.5, 0.5, 0.5]
+  c_min: [0.1, 0.1, 0.0, 0.1]
+  c_max: [1.0, 1.0, 1.0, 1.0]
+  u_min: [-0.1, -0.1, -0.1, -0.1]
+  u_max: [0.1, 0.1, 0.1, 0.1]
+  anti_windup: true
+  derivative_ema: 0.0
+  score_correction_scale: 0.1
+  reference_alignment_gain: 0.35
+  reference_mix: 0.5
+  f_ref_mix: 0.65
+  log_path: "logs/coding_ablation_pi_trace.jsonl"
+
+output:
+  format: jsonl
+  file_path: "result/experiments/coding_ablation_pi.jsonl"

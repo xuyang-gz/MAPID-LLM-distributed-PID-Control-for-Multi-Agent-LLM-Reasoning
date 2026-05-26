@@ -1,0 +1,5 @@
+runs:
+  - name: baseline
+    base_config: research_baseline.yaml
+  - name: decentralized_pid
+    base_config: research_decentralized_pid.yaml

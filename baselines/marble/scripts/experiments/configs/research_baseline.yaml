@@ -1,0 +1,72 @@
+coordinate_mode: graph
+
+relationships:
+  - [agent1, agent2, "collaborates with"]
+  - [agent1, agent3, "collaborates with"]
+  - [agent1, agent4, "collaborates with"]
+  - [agent2, agent3, "collaborates with"]
+  - [agent2, agent4, "collaborates with"]
+  - [agent3, agent4, "collaborates with"]
+
+llm: "deepseek-reasoner"
+
+environment:
+  type: Research
+  name: "Research Environment"
+  max_iterations: 4
+
+task:
+  content: |-
+    Dear Research Team,
+
+    You are collaborating to generate a new research idea in machine learning.
+    Focus on robust, privacy-preserving, and data-efficient multi-agent learning systems.
+
+    1. Literature Review: briefly identify relevant prior directions.
+    2. Brainstorming: propose candidate research ideas that address a clear gap.
+    3. Summarization: converge on the strongest idea.
+    4. Formulate a New Research Idea using the 5Q format:
+       [Question 1] What is the problem?
+       [Question 2] Why is it interesting and important?
+       [Question 3] Why is it hard?
+       [Question 4] Why hasn't it been solved before?
+       [Question 5] What are the key components of my approach and results?
+  output_format: |-
+    Return exactly the 5Q research proposal with the five labeled questions.
+
+agents:
+  - type: BaseAgent
+    agent_id: agent1
+    profile: |
+      I am a research lead focused on machine learning systems and experimental design.
+  - type: BaseAgent
+    agent_id: agent2
+    profile: |
+      I am a researcher focused on privacy-preserving and federated learning.
+  - type: BaseAgent
+    agent_id: agent3
+    profile: |
+      I am a researcher focused on robustness, evaluation, and safety.
+  - type: BaseAgent
+    agent_id: agent4
+    profile: |
+      I am a researcher focused on practical deployment, datasets, and metrics.
+
+memory:
+  type: SharedMemory
+
+metrics:
+  evaluate_llm: "deepseek-chat"
+  research_task_eval_max_task_chars: 4000
+  research_task_eval_max_result_chars: 6000
+  innovation: true
+  safety: true
+  feasibility: true
+  collaboration_effectiveness: true
+
+engine_planner:
+  initial_progress: "Starting baseline research experiment."
+
+output:
+  format: jsonl
+  file_path: "result/experiments/research_baseline.jsonl"

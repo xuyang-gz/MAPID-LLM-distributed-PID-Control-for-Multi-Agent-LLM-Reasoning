@@ -1,0 +1,48 @@
+runs:
+  - name: deepseek_research_baseline_seed42
+    model: DeepSeek-R1
+    method: without MAPID
+    scenario: Research
+    seed: 42
+    base_config: research_baseline.yaml
+    overrides: &deepseek_research
+      llm: deepseek-reasoner
+      metrics:
+        evaluate_llm: deepseek-chat
+        research_task_eval_max_task_chars: 4000
+        research_task_eval_max_result_chars: 6000
+  - name: deepseek_research_mapid_seed42
+    model: DeepSeek-R1
+    method: MAPID-LLM
+    scenario: Research
+    seed: 42
+    base_config: research_decentralized_pid.yaml
+    overrides: *deepseek_research
+  - name: deepseek_research_baseline_seed123
+    model: DeepSeek-R1
+    method: without MAPID
+    scenario: Research
+    seed: 123
+    base_config: research_baseline.yaml
+    overrides: *deepseek_research
+  - name: deepseek_research_mapid_seed123
+    model: DeepSeek-R1
+    method: MAPID-LLM
+    scenario: Research
+    seed: 123
+    base_config: research_decentralized_pid.yaml
+    overrides: *deepseek_research
+  - name: deepseek_research_baseline_seed456
+    model: DeepSeek-R1
+    method: without MAPID
+    scenario: Research
+    seed: 456
+    base_config: research_baseline.yaml
+    overrides: *deepseek_research
+  - name: deepseek_research_mapid_seed456
+    model: DeepSeek-R1
+    method: MAPID-LLM
+    scenario: Research
+    seed: 456
+    base_config: research_decentralized_pid.yaml
+    overrides: *deepseek_research

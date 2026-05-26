@@ -1,0 +1,27 @@
+{
+  "total_registry_rows": 201,
+  "by_benchmark_protocol": {
+    "bigcodebench::Full-MAPID": 18,
+    "bigcodebench::MAD": 18,
+    "bigcodebench::Self-Refine": 18,
+    "math::Full-MAPID": 18,
+    "math::MAD": 18,
+    "math::Self-Refine": 18,
+    "multiagentbench::MARBLE": 54,
+    "multiagentbench::MARBLE-Control": 39
+  },
+  "required_seeds": [
+    42,
+    123,
+    456
+  ],
+  "required_backbones": [
+    "Qwen3-8B",
+    "Qwen3-235B-A22B",
+    "DeepSeek-V3"
+  ],
+  "notes": {
+    "main_matrix_rows": "All main benchmark/protocol rows expand over 3 backbones and seeds 42/123/456.",
+    "control_analysis_rows": "Qwen3-8B Coding subset only, matching Section 4.3 / Appendix E.4-E.8."
+  }
+}

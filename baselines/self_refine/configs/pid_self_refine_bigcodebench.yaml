@@ -1,0 +1,57 @@
+mode: pid
+max_iters: 4
+
+kp: 0.60
+ki: 0.08
+kd: 0.10
+
+integral_clip: [-2.0, 2.0]
+output_clip: [-1.0, 1.0]
+use_ema_smoothing: true
+ema_alpha: 0.35
+anti_windup: true
+
+target_score: 1.0
+
+initial_controls:
+  critique_strength: 0.50
+  patch_scope: 0.50
+  edge_case_focus: 0.50
+  simplicity_bias: 0.50
+  consistency_strength: 0.50
+  test_alignment_focus: 0.50
+
+control_bounds:
+  critique_strength: [0.0, 1.0]
+  patch_scope: [0.0, 1.0]
+  edge_case_focus: [0.0, 1.0]
+  simplicity_bias: [0.0, 1.0]
+  consistency_strength: [0.0, 1.0]
+  test_alignment_focus: [0.0, 1.0]
+
+evaluator_weights:
+  visible_test_pass_rate: 0.55
+  syntax_valid: 0.15
+  execution_valid: 0.10
+  consistency_score: 0.10
+  complexity_penalty: -0.05
+  duplication_penalty: -0.05
+
+stop_conditions:
+  all_visible_tests_passed: true
+  min_improvement_delta: 0.0001
+  no_improvement_patience: 2
+
+llm_engine: deepseek-chat
+temperature: 0.0
+save_dir: data/runs/pid_sr_bigcodebench
+
+costing:
+  enabled: true
+  # USD per 1K tokens (override with your real model pricing)
+  prompt_cost_per_1k: 0.0015
+  completion_cost_per_1k: 0.0020
+
+token_counting:
+  # when API usage is unavailable, estimate token ~= chars / chars_per_token
+  chars_per_token: 4.0

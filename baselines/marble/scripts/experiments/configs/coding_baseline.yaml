@@ -1,0 +1,75 @@
+coordinate_mode: graph
+
+relationships:
+  - [agent1, agent2, "collaborates with"]
+  - [agent2, agent1, "collaborates with"]
+  - [agent1, agent3, "collaborates with"]
+  - [agent3, agent1, "collaborates with"]
+  - [agent2, agent3, "collaborates with"]
+  - [agent3, agent2, "collaborates with"]
+
+llm: "deepseek-chat"
+
+environment:
+  type: Coding
+  name: "Coding Environment"
+  workspace_dir: "workspace"
+  max_iterations: 4
+
+task:
+  content: |-
+    Software Development Task:
+
+    Please implement a Python program called TaskTrackerLite.
+    1. Implementation requirements:
+       - Support creating, updating, completing, and listing tasks.
+       - Each task should include id, title, status, and optional due date.
+       - Provide an in-memory manager class with clear methods.
+       - Include validation for missing titles and duplicate ids.
+       - Add a small demo section showing usage.
+
+    2. Project structure:
+       - solution.py
+
+    3. Development process:
+       - Developer: Create the code.
+       - Developer: Revise the code.
+       - Developer: Optimize the code.
+
+    Put everything into solution.py.
+  output_format: |
+    The final deliverable should include:
+    solution.py
+
+agents:
+  - type: BaseAgent
+    agent_id: agent1
+    profile: |
+      I am a Senior Software Developer specialized in Python development.
+      I should create the initial code structure and core classes.
+  - type: BaseAgent
+    agent_id: agent2
+    profile: |
+      I am a Senior Software Developer specialized in adding missing functionality.
+      I should review coverage of requirements and revise missing parts.
+  - type: BaseAgent
+    agent_id: agent3
+    profile: |
+      I am a Senior Software Developer specialized in bug fixing and optimization.
+      I should improve interfaces, edge cases, and code clarity.
+
+memory:
+  type: SharedMemory
+
+metrics:
+  evaluate_llm: "deepseek-chat"
+  code_quality: true
+  test_coverage: true
+  collaboration_effectiveness: true
+
+engine_planner:
+  initial_progress: "Starting baseline coding experiment."
+
+output:
+  format: jsonl
+  file_path: "result/experiments/coding_baseline.jsonl"

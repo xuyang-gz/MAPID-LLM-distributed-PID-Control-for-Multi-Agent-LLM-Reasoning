@@ -1,0 +1,592 @@
+runs:
+- name: qwen3_8b_coding_ablation_full_pid_seed42
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: full_pid
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: &id001
+      kp:
+      - 0.8
+      - 0.5
+      - 0.3
+      - 0.2
+      ki:
+      - 0.3
+      - 0.2
+      - 0.1
+      - 0.1
+      kd:
+      - 0.1
+      - 0.08
+      - 0.05
+      - 0.05
+      alpha: 0.6
+- name: qwen3_8b_coding_ablation_full_pid_seed123
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: full_pid
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id001
+- name: qwen3_8b_coding_ablation_full_pid_seed456
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: full_pid
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id001
+- name: qwen3_8b_coding_ablation_only_p_seed42
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: only_p
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: &id002
+      kp:
+      - 0.8
+      - 0.5
+      - 0.3
+      - 0.2
+      ki:
+      - 0
+      - 0
+      - 0
+      - 0
+      kd:
+      - 0
+      - 0
+      - 0
+      - 0
+      alpha: 0.6
+- name: qwen3_8b_coding_ablation_only_p_seed123
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: only_p
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id002
+- name: qwen3_8b_coding_ablation_only_p_seed456
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: only_p
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id002
+- name: qwen3_8b_coding_ablation_only_d_seed42
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: only_d
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: &id003
+      kp:
+      - 0
+      - 0
+      - 0
+      - 0
+      ki:
+      - 0
+      - 0
+      - 0
+      - 0
+      kd:
+      - 0.1
+      - 0.08
+      - 0.05
+      - 0.05
+      alpha: 0.6
+- name: qwen3_8b_coding_ablation_only_d_seed123
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: only_d
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id003
+- name: qwen3_8b_coding_ablation_only_d_seed456
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: only_d
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id003
+- name: qwen3_8b_coding_ablation_p_i_seed42
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: p_i
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: &id004
+      kp:
+      - 0.8
+      - 0.5
+      - 0.3
+      - 0.2
+      ki:
+      - 0.3
+      - 0.2
+      - 0.1
+      - 0.1
+      kd:
+      - 0
+      - 0
+      - 0
+      - 0
+      alpha: 0.6
+- name: qwen3_8b_coding_ablation_p_i_seed123
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: p_i
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id004
+- name: qwen3_8b_coding_ablation_p_i_seed456
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: p_i
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id004
+- name: qwen3_8b_coding_ablation_p_d_seed42
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: p_d
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: &id005
+      kp:
+      - 0.8
+      - 0.5
+      - 0.3
+      - 0.2
+      ki:
+      - 0
+      - 0
+      - 0
+      - 0
+      kd:
+      - 0.1
+      - 0.08
+      - 0.05
+      - 0.05
+      alpha: 0.6
+- name: qwen3_8b_coding_ablation_p_d_seed123
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: p_d
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id005
+- name: qwen3_8b_coding_ablation_p_d_seed456
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: p_d
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id005
+- name: qwen3_8b_coding_ablation_i_d_no_p_seed42
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: i_d_no_p
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: &id006
+      kp:
+      - 0
+      - 0
+      - 0
+      - 0
+      ki:
+      - 0.3
+      - 0.2
+      - 0.1
+      - 0.1
+      kd:
+      - 0.1
+      - 0.08
+      - 0.05
+      - 0.05
+      alpha: 0.6
+- name: qwen3_8b_coding_ablation_i_d_no_p_seed123
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: i_d_no_p
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id006
+- name: qwen3_8b_coding_ablation_i_d_no_p_seed456
+  analysis: pid_ablation
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: i_d_no_p
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id006
+- name: qwen3_8b_coding_direction_good_seed42
+  analysis: good_bad_direction
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: good
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: &id007
+      target_score: 0.9
+      target_control:
+      - 0.75
+      - 0.75
+      - 0.75
+      - 0.75
+      score_correction_scale: 0.1
+- name: qwen3_8b_coding_direction_good_seed123
+  analysis: good_bad_direction
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: good
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id007
+- name: qwen3_8b_coding_direction_good_seed456
+  analysis: good_bad_direction
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: good
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id007
+- name: qwen3_8b_coding_direction_neutral_seed42
+  analysis: good_bad_direction
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: neutral
+  scenario: Coding
+  seed: 42
+  base_config: coding_baseline.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: &id008
+      enabled: false
+- name: qwen3_8b_coding_direction_neutral_seed123
+  analysis: good_bad_direction
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: neutral
+  scenario: Coding
+  seed: 123
+  base_config: coding_baseline.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id008
+- name: qwen3_8b_coding_direction_neutral_seed456
+  analysis: good_bad_direction
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: neutral
+  scenario: Coding
+  seed: 456
+  base_config: coding_baseline.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id008
+- name: qwen3_8b_coding_direction_bad_seed42
+  analysis: good_bad_direction
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: bad
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: &id009
+      target_score: 0.2
+      target_control:
+      - 0.15
+      - 0.15
+      - 0.15
+      - 0.15
+      score_correction_scale: -0.1
+- name: qwen3_8b_coding_direction_bad_seed123
+  analysis: good_bad_direction
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: bad
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id009
+- name: qwen3_8b_coding_direction_bad_seed456
+  analysis: good_bad_direction
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: bad
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid: *id009
+- name: qwen3_8b_coding_alpha_0_2_seed42
+  analysis: alpha_sweep
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: alpha=0.2
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid:
+      alpha: 0.2
+- name: qwen3_8b_coding_alpha_0_2_seed123
+  analysis: alpha_sweep
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: alpha=0.2
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid:
+      alpha: 0.2
+- name: qwen3_8b_coding_alpha_0_2_seed456
+  analysis: alpha_sweep
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: alpha=0.2
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid:
+      alpha: 0.2
+- name: qwen3_8b_coding_alpha_0_4_seed42
+  analysis: alpha_sweep
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: alpha=0.4
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid:
+      alpha: 0.4
+- name: qwen3_8b_coding_alpha_0_4_seed123
+  analysis: alpha_sweep
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: alpha=0.4
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid:
+      alpha: 0.4
+- name: qwen3_8b_coding_alpha_0_4_seed456
+  analysis: alpha_sweep
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: alpha=0.4
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid:
+      alpha: 0.4
+- name: qwen3_8b_coding_alpha_0_6_seed42
+  analysis: alpha_sweep
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: alpha=0.6
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid:
+      alpha: 0.6
+- name: qwen3_8b_coding_alpha_0_6_seed123
+  analysis: alpha_sweep
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: alpha=0.6
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid:
+      alpha: 0.6
+- name: qwen3_8b_coding_alpha_0_6_seed456
+  analysis: alpha_sweep
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: alpha=0.6
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid:
+      alpha: 0.6
+- name: qwen3_8b_coding_alpha_0_8_seed42
+  analysis: alpha_sweep
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: alpha=0.8
+  scenario: Coding
+  seed: 42
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid:
+      alpha: 0.8
+- name: qwen3_8b_coding_alpha_0_8_seed123
+  analysis: alpha_sweep
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: alpha=0.8
+  scenario: Coding
+  seed: 123
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid:
+      alpha: 0.8
+- name: qwen3_8b_coding_alpha_0_8_seed456
+  analysis: alpha_sweep
+  backbone: Qwen3-8B
+  model: Qwen3-8B
+  model_id: ${QWEN3_8B_MODEL:-qwen3-8b}
+  method: alpha=0.8
+  scenario: Coding
+  seed: 456
+  base_config: coding_decentralized_pid.yaml
+  overrides:
+    llm: ${QWEN3_8B_MODEL:-qwen3-8b}
+    pid:
+      alpha: 0.8

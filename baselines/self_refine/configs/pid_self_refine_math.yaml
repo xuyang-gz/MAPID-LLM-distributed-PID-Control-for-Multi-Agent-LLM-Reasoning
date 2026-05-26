@@ -1,0 +1,28 @@
+mode: pid
+llm_engine: deepseek-chat
+evaluator_engine: deepseek-chat
+temperature: 0.0
+max_tokens: 2048
+max_iters: 3
+save_dir: data/runs/paper/math/self_refine
+chars_per_token: 4.0
+costing:
+  prompt_cost_per_1k: null
+  completion_cost_per_1k: null
+controller:
+  kp: 0.8
+  ki: 0.3
+  kd: 0.1
+  output_limit: 0.1
+  integral_limit: 4.0
+  target_score: 0.90
+initial_controls:
+  reasoning_steps: 0.50
+  domain_knowledge_activation_range: 0.50
+  mathematical_symbol_accuracy: 0.50
+  consensus_formation_threshold: 0.50
+control_bounds:
+  reasoning_steps: [0.1, 1.0]
+  domain_knowledge_activation_range: [0.1, 1.0]
+  mathematical_symbol_accuracy: [0.1, 1.0]
+  consensus_formation_threshold: [0.1, 1.0]

@@ -1,0 +1,59 @@
+coordinate_mode: chain
+relationships:
+  - [agent1, agent2, "reports_to"]
+  - [agent1, agent3, "manages"]
+  - [agent2, agent4, "supports"]
+  - [agent3, agent4, "collaborates_with"]
+
+environment:
+  type: Web
+  name: "Web Simulation Environment"
+  max_iterations: 5
+
+task:
+  content: "Find new about the latest trends in AI and have agent1 to summarize it in the end."
+
+agents:
+  - type: BaseAgent
+    agent_id: agent1
+    profile: "You are a helpful and supportive team leader. You will use bing to search results for the task."
+  - type: BaseAgent
+    agent_id: agent2
+    profile: "You are a curious and ambitious team member. You will use google to search results for the task."
+  - type: BaseAgent
+    agent_id: agent3
+    profile: "You are a diligent and hardworking team member. You will use wikipedia to search results for the task."
+  - type: BaseAgent
+    agent_id: agent4
+    profile: "You are a creative and innovative team member. You will use twitter to search results for the task."
+
+memory:
+  type: SharedMemory
+
+metrics: {}
+
+engine_planner:
+  initial_progress: "Starting the simulation."
+
+pid:
+  enabled: true
+  kp: 0.5
+  ki: 0.1
+  kd: 0.05
+  alpha: 0.6
+  control_dims:
+    - reasoning_depth
+    - critique_strength
+    - tool_budget
+    - response_strictness
+  c_init: [0.5, 0.5, 0.5, 0.5]
+  c_min: [0.1, 0.1, 0.0, 0.1]
+  c_max: [1.0, 1.0, 1.0, 1.0]
+  u_min: [-0.1, -0.1, -0.1, -0.1]
+  u_max: [0.1, 0.1, 0.1, 0.1]
+  anti_windup: true
+  derivative_ema: 0.8
+  score_correction_scale: 0.1
+  reference_alignment_gain: 0.35
+  reference_mix: 0.5
+  log_path: logs/pid_trace.jsonl

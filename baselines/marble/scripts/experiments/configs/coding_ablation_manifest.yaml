@@ -1,0 +1,11 @@
+runs:
+  - name: baseline
+    base_config: coding_baseline.yaml
+  - name: p_only
+    base_config: coding_ablation_p_only.yaml
+  - name: pi
+    base_config: coding_ablation_pi.yaml
+  - name: pid_no_reference_sync
+    base_config: coding_ablation_no_reference_sync.yaml
+  - name: decentralized_pid
+    base_config: coding_decentralized_pid.yaml

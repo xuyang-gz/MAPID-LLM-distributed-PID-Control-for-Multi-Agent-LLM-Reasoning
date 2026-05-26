@@ -1,0 +1,13 @@
+.env
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+results/
+result/
+data/runs/
+*.jsonl.tmp
+baselines/marble/marble/environments/db_env_docker/dbdata/
+baselines/marble/marble/environments/db_env_docker/**/dbdata/

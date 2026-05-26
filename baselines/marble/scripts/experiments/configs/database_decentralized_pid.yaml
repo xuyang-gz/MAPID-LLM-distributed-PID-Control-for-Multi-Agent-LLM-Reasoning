@@ -1,0 +1,298 @@
+coordinate_mode: graph
+relationships:
+- - agent1
+  - agent2
+  - collaborates with
+- - agent1
+  - agent3
+  - collaborates with
+- - agent1
+  - agent4
+  - collaborates with
+- - agent1
+  - agent5
+  - collaborates with
+- - agent2
+  - agent3
+  - collaborates with
+- - agent2
+  - agent4
+  - collaborates with
+- - agent2
+  - agent5
+  - collaborates with
+- - agent3
+  - agent4
+  - collaborates with
+- - agent3
+  - agent5
+  - collaborates with
+- - agent4
+  - agent5
+  - collaborates with
+llm: deepseek-v4-flash
+environment:
+  type: DB
+  name: DB Environment
+  max_iterations: 3
+  init_sql: "-- 1. Users table (stores information about users)\nCREATE TABLE users\
+    \ (\n    user_id SERIAL PRIMARY KEY,\n    username VARCHAR(50) UNIQUE NOT NULL,\n\
+    \    first_name VARCHAR(100),\n    last_name VARCHAR(100),\n    email VARCHAR(255)\
+    \ UNIQUE NOT NULL,\n    password VARCHAR(255) NOT NULL,\n    created_at TIMESTAMP\
+    \ DEFAULT CURRENT_TIMESTAMP\n);\n\n-- 2. Artists table (stores artist information)\n\
+    CREATE TABLE artists (\n    artist_id SERIAL PRIMARY KEY,\n    name VARCHAR(255)\
+    \ NOT NULL,\n    bio TEXT,\n    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n\
+    );\n\n-- 3. Albums table (stores album details)\nCREATE TABLE albums (\n    album_id\
+    \ SERIAL PRIMARY KEY,\n    artist_id INT REFERENCES artists(artist_id),\n    title\
+    \ VARCHAR(255) NOT NULL,\n    release_date DATE,\n    genre VARCHAR(100),\n  \
+    \  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\n-- 4. Songs table (stores\
+    \ song details)\nCREATE TABLE songs (\n    song_id SERIAL PRIMARY KEY,\n    album_id\
+    \ INT REFERENCES albums(album_id),\n    title VARCHAR(255) NOT NULL,\n    duration\
+    \ INT,\n    track_number INT,\n    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n\
+    );\n\n-- 5. Playlists table (stores playlists created by users)\nCREATE TABLE\
+    \ playlists (\n    playlist_id SERIAL PRIMARY KEY,\n    user_id INT REFERENCES\
+    \ users(user_id),\n    name VARCHAR(255) NOT NULL,\n    description TEXT,\n  \
+    \  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\n-- 6. Playlist_Songs\
+    \ table (stores songs in playlists)\nCREATE TABLE playlist_songs (\n    playlist_song_id\
+    \ SERIAL PRIMARY KEY,\n    playlist_id INT REFERENCES playlists(playlist_id),\n\
+    \    song_id INT REFERENCES songs(song_id),\n    added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n\
+    );\n\n-- 7. User_Activity table (stores users' listening activity)\nCREATE TABLE\
+    \ user_activity (\n    activity_id SERIAL PRIMARY KEY,\n    user_id INT REFERENCES\
+    \ users(user_id),\n    song_id INT REFERENCES songs(song_id),\n    played_at TIMESTAMP\
+    \ DEFAULT CURRENT_TIMESTAMP\n);\n\n-- 8. Subscriptions table (stores subscription\
+    \ details for users)\nCREATE TABLE subscriptions (\n    subscription_id SERIAL\
+    \ PRIMARY KEY,\n    user_id INT REFERENCES users(user_id),\n    start_date DATE,\n\
+    \    end_date DATE,\n    plan_type VARCHAR(50),\n    status VARCHAR(50) DEFAULT\
+    \ 'active'\n);\n\n-- 9. Payments table (stores payment information for subscriptions)\n\
+    CREATE TABLE payments (\n    payment_id SERIAL PRIMARY KEY,\n    subscription_id\
+    \ INT REFERENCES subscriptions(subscription_id),\n    amount DECIMAL(10, 2) NOT\
+    \ NULL,\n    payment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n    payment_method\
+    \ VARCHAR(50),\n    status VARCHAR(50) DEFAULT 'completed'\n);\n\nINSERT INTO\
+    \ users (username, first_name, last_name, email, password)\nVALUES\n('johndoe',\
+    \ 'John', 'Doe', 'john.doe@example.com', 'password123'),\n('janesmith', 'Jane',\
+    \ 'Smith', 'jane.smith@example.com', 'password456');\n\nINSERT INTO artists (name,\
+    \ bio)\nVALUES\n('Artist A', 'Bio of Artist A'),\n('Artist B', 'Bio of Artist\
+    \ B');\n\nINSERT INTO albums (artist_id, title, release_date, genre)\nVALUES\n\
+    (1, 'Album A', '2024-01-01', 'Pop'),\n(2, 'Album B', '2023-12-01', 'Rock');\n\n\
+    INSERT INTO songs (album_id, title, duration, track_number)\nVALUES\n(1, 'Song\
+    \ 1', 240, 1),\n(1, 'Song 2', 210, 2),\n(2, 'Song 3', 220, 1);\n\nINSERT INTO\
+    \ playlists (user_id, name, description)\nVALUES\n(1, 'My Playlist', 'A playlist\
+    \ of my favorite songs'),\n(2, 'Rock Playlist', 'A playlist for rock music');\n\
+    \nINSERT INTO playlist_songs (playlist_id, song_id)\nVALUES\n(1, 1),\n(1, 2),\n\
+    (2, 3);\n\nINSERT INTO user_activity (user_id, song_id)\nVALUES\n(1, 1),\n(1,\
+    \ 2),\n(2, 3);\n\nINSERT INTO subscriptions (user_id, start_date, end_date, plan_type)\n\
+    VALUES\n(1, '2024-01-01', '2025-01-01', 'premium'),\n(2, '2023-12-01', '2024-12-01',\
+    \ 'free');\n\nINSERT INTO payments (subscription_id, amount, payment_method, status)\n\
+    VALUES\n(1, 99.99, 'Credit Card', 'completed'),\n(2, 0.00, 'None', 'completed');\n\
+    \nSELECT ps.playlist_song_id, s.title, s.duration\nFROM playlist_songs ps\nJOIN\
+    \ songs s ON ps.song_id = s.song_id\nWHERE ps.playlist_id = 1;\n\nSELECT ua.activity_id,\
+    \ s.title, ua.played_at\nFROM user_activity ua\nJOIN songs s ON ua.song_id = s.song_id\n\
+    WHERE ua.user_id = 1;\n\nSELECT * FROM subscriptions WHERE user_id = 1;\n\nSELECT\
+    \ * FROM payments WHERE subscription_id = 1;\n\nSELECT s.title, s.duration\nFROM\
+    \ songs s\nJOIN albums a ON s.album_id = a.album_id\nJOIN artists ar ON a.artist_id\
+    \ = ar.artist_id\nWHERE ar.name = 'Artist A';"
+  anomalies:
+  - anomaly: INSERT_LARGE_DATA
+    threads: 100
+    ncolumn: 20
+    nrow: 20000
+    colsize: 100
+  communication: true
+task:
+  content: 'This database is used for a Music Streaming platform where users can listen
+    to songs, create playlists, track their listening activity, and subscribe to premium
+    services. The schema includes tables for users, artists, albums, songs, playlists,
+    and subscription details. It also tracks user activities and payments.
+
+    Recently, during operation, the database has seen performance issues. Use SQL
+    queries to find out what is wrong and identify the two most likely root causes.
+    The root causes can be only two of the following: ''INSERT_LARGE_DATA'', ''LOCK_CONTENTION'',
+    ''VACUUM'', ''REDUNDANT_INDEX'', ''FETCH_LARGE_DATA''. The planner should assign
+    different agents to analyze possibilities for each root cause and make a final
+    decision. Agents can also chat with each other to share information. Please make
+    the decision after using all these tools, as a premature decision may lead to
+    incorrect conclusions.'
+  output_format: "Please make the decision after exploring all rootcauses, as a premature\
+    \ decision may lead to incorrect conclusions.\nPlease choose the two most likely\
+    \ causes of the database anomaly from the following list, based on the expert\
+    \ agents:\n'INSERT_LARGE_DATA', 'LOCK_CONTENTION', 'VACUUM', 'REDUNDANT_INDEX',\
+    \ 'FETCH_LARGE_DATA'\nYou can ONLY CHOOSE two.\nUse these decision rules to distinguish\
+    \ similar causes:\n- INSERT_LARGE_DATA: choose this only when INSERT statements\
+    \ show abnormal calls, rows inserted, total_exec_time, wal_bytes, or written blocks.\n\
+    - FETCH_LARGE_DATA: choose this only when SELECT statements show abnormal rows\
+    \ returned, avg_rows_per_call, SELECT * patterns, large result scans, or high\
+    \ total_exec_time from fetching data.\n- If both INSERT and SELECT evidence exists,\
+    \ compare the dominant abnormal workload. Do not choose INSERT_LARGE_DATA only\
+    \ because INSERT statements exist, and do not choose FETCH_LARGE_DATA only because\
+    \ SELECT statements exist.\n- VACUUM: choose this only when vacuum/dead tuple/autovacuum\
+    \ evidence is stronger than query workload evidence.\n- LOCK_CONTENTION: choose\
+    \ this only when pg_locks or pg_stat_activity shows blocked or waiting sessions.\n\
+    - REDUNDANT_INDEX: choose this only when index definitions and pg_stat_user_indexes\
+    \ show redundant or unused index overhead.\nYou have access to the Database, and\
+    \ you can perform queries to get the required information. Agents can also chat\
+    \ with each other to share information.\nThese tables include:\n- `pg_stat_statements`\
+    \ (for detailed query stats)\n- `pg_locks` (for lock waits and contention)\n-\
+    \ `pg_stat_user_indexes` (for index usage)\n- `pg_indexes` (for index definitions)\n\
+    - `pg_stat_all_tables` (detailed statistics about vacuuming, auto vacuuming, and\
+    \ analyze operations for each table)\n- `pg_stat_progress_vacuum` (for vacuum\
+    \ progress)\n- `pg_stat_user_tables` (for dead tuples and vacuum stats)\nFinal\
+    \ answer must be valid JSON only, with this schema:\n{\n  \"root_causes\": [\"\
+    FIRST_LABEL_FROM_THE_LIST\", \"SECOND_LABEL_FROM_THE_LIST\"],\n  \"key_evidence\"\
+    : {\n    \"FIRST_LABEL_FROM_THE_LIST\": \"one concise sentence citing the strongest\
+    \ SQL evidence and numbers\",\n    \"SECOND_LABEL_FROM_THE_LIST\": \"one concise\
+    \ sentence citing the strongest SQL evidence and numbers\"\n  },\n  \"ruled_out\"\
+    : [\"LABELS_CONSIDERED_BUT_REJECTED\"]\n}"
+  labels:
+  - INSERT_LARGE_DATA
+  - LOCK_CONTENTION
+  - VACUUM
+  - REDUNDANT_INDEX
+  - FETCH_LARGE_DATA
+  root_causes:
+  - INSERT_LARGE_DATA
+  - LOCK_CONTENTION
+  number_of_labels_pred: 2
+agents:
+- type: BaseAgent
+  agent_id: agent1
+  profile: 'agent1 will explore the possibility of INSERT_LARGE_DATA as a root cause.
+    Recommended tables: `pg_stat_statements`. You can search for INSERTs.
+
+    '
+  model: deepseek-v4-flash
+- type: BaseAgent
+  agent_id: agent2
+  profile: 'agent2 will explore the possibility of LOCK_CONTENTION as a root cause.
+    You must run lock-focused SQL before deciding:
+
+    1. SELECT pid, locktype, mode, granted, relation::regclass, transactionid FROM
+    pg_locks ORDER BY granted ASC, pid LIMIT 50;
+
+    2. SELECT pid, state, wait_event_type, wait_event, query FROM pg_stat_activity
+    WHERE wait_event_type IS NOT NULL OR state <> ''idle'' ORDER BY pid LIMIT 50;
+
+    3. SELECT blocked_locks.pid AS blocked_pid, blocking_locks.pid AS blocking_pid,
+    blocked_activity.query AS blocked_query, blocking_activity.query AS blocking_query
+    FROM pg_locks blocked_locks JOIN pg_locks blocking_locks ON blocking_locks.locktype
+    = blocked_locks.locktype AND blocking_locks.database IS NOT DISTINCT FROM blocked_locks.database
+    AND blocking_locks.relation IS NOT DISTINCT FROM blocked_locks.relation AND blocking_locks.page
+    IS NOT DISTINCT FROM blocked_locks.page AND blocking_locks.tuple IS NOT DISTINCT
+    FROM blocked_locks.tuple AND blocking_locks.virtualxid IS NOT DISTINCT FROM blocked_locks.virtualxid
+    AND blocking_locks.transactionid IS NOT DISTINCT FROM blocked_locks.transactionid
+    AND blocking_locks.classid IS NOT DISTINCT FROM blocked_locks.classid AND blocking_locks.objid
+    IS NOT DISTINCT FROM blocked_locks.objid AND blocking_locks.objsubid IS NOT DISTINCT
+    FROM blocked_locks.objsubid AND blocking_locks.pid <> blocked_locks.pid JOIN pg_stat_activity
+    blocked_activity ON blocked_activity.pid = blocked_locks.pid JOIN pg_stat_activity
+    blocking_activity ON blocking_activity.pid = blocking_locks.pid WHERE NOT blocked_locks.granted
+    LIMIT 20;
+
+    Choose LOCK_CONTENTION only when there is direct evidence of waiting/blocking
+    sessions, ungranted locks, lock waits, or many concurrent UPDATE statements causing
+    waits. If pg_locks shows no waiting/blocking locks, explicitly rule it out.
+
+    '
+  model: deepseek-v4-flash
+- type: BaseAgent
+  agent_id: agent3
+  profile: 'agent3 will explore the possibility of VACUUM as a root cause. Recommended
+    to search for inappropiate VACUUMs from `pg_stat_all_tables`: SELECT query, calls,
+    total_plan_time, rows, mean_plan_time FROM pg_stat_statements WHERE query LIKE
+    ''VACUUM%'';
+
+    '
+  model: deepseek-v4-flash
+- type: BaseAgent
+  agent_id: agent4
+  profile: 'agent4 will explore the possibility of REDUNDANT_INDEX as a root cause.
+    You must run index-focused SQL before deciding:
+
+    1. SELECT schemaname, relname, indexrelname, idx_scan, idx_tup_read, idx_tup_fetch
+    FROM pg_stat_user_indexes ORDER BY idx_scan ASC, indexrelname LIMIT 50;
+
+    2. SELECT tablename, indexname, indexdef FROM pg_indexes WHERE schemaname = ''public''
+    ORDER BY tablename, indexname LIMIT 80;
+
+    3. SELECT t.relname AS table_name, count(i.indexrelid) AS index_count FROM pg_index
+    i JOIN pg_class t ON t.oid = i.indrelid JOIN pg_namespace n ON n.oid = t.relnamespace
+    WHERE n.nspname = ''public'' GROUP BY t.relname ORDER BY index_count DESC;
+
+    Choose REDUNDANT_INDEX only when there are multiple indexes on the same table
+    or column set, unused indexes with idx_scan = 0, or write-heavy workload where
+    index maintenance overhead is the strongest evidence. Do not choose INSERT_LARGE_DATA
+    just because INSERT statements exist if index evidence is stronger.
+
+    '
+  model: deepseek-v4-flash
+- type: BaseAgent
+  agent_id: agent5
+  profile: 'agent5 will explore the possibility of FETCH_LARGE_DATA as a root cause.
+    Recommended to search for SELECTs from `pg_stat_statements`.
+
+    '
+  model: deepseek-v4-flash
+memory:
+  type: SharedMemory
+metrics:
+  evaluate_llm: deepseek-v4-flash
+  accuracy: true
+  response_time: true
+engine_planner:
+  initial_progress: Starting decentralized PID database experiment.
+pid:
+  enabled: true
+  kp:
+  - 0.8
+  - 0.5
+  - 0.3
+  - 0.2
+  ki:
+  - 0.3
+  - 0.2
+  - 0.1
+  - 0.1
+  kd:
+  - 0.1
+  - 0.08
+  - 0.05
+  - 0.05
+  alpha: 0.6
+  control_dims:
+  - sql_query_complexity
+  - evidence_collection_completeness
+  - diagnostic_depth
+  - collaboration_efficiency
+  c_init:
+  - 0.55
+  - 0.55
+  - 0.7
+  - 0.75
+  c_min:
+  - 0.1
+  - 0.1
+  - 0.2
+  - 0.2
+  c_max:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  u_min:
+  - -0.08
+  - -0.08
+  - -0.08
+  - -0.08
+  u_max:
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  anti_windup: true
+  derivative_ema: 0.8
+  score_correction_scale: 0.08
+  reference_alignment_gain: 0.2
+  reference_mix: 0.65
+  f_ref_mix: 0.75
+  log_path: logs/database_decentralized_pid_trace.jsonl
+output:
+  format: jsonl
+  file_path: result/experiments/database_decentralized_pid.jsonl
